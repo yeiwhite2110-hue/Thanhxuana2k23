@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+
+<meta charset="UTF-8">
+<title>Thanh Xuân A2K23</title>
+
+<style>
+
+body{
+margin:0;
+padding:0;
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+font-family:Arial;
+background:linear-gradient(180deg,#020024,#090979,#000);
+overflow:hidden;
+color:white;
+text-align:center;
+}
+
+/* sao */
+.star{
+position:absolute;
+width:2px;
+height:2px;
+background:white;
+animation:twinkle 3s infinite;
+}
+
+@keyframes twinkle{
+0%{opacity:0.2}
+50%{opacity:1}
+100%{opacity:0.2}
+}
+
+/* tim bay */
+.heart{
+position:absolute;
+font-size:20px;
+animation:float 10s linear infinite;
+}
+
+@keyframes float{
+0%{transform:translateY(100vh)}
+100%{transform:translateY(-10vh)}
+}
+
+/* hộp trung tâm */
+
+#startScreen{
+background:rgba(255,255,255,0.05);
+padding:50px;
+border-radius:20px;
+backdrop-filter:blur(10px);
+box-shadow:0 0 30px rgba(255,255,255,0.2);
+}
+
+h1{
+font-size:40px;
+text-shadow:0 0 20px #fff;
+}
+
+p{
+opacity:0.8;
+}
+
+/* nút */
+
+button{
+margin-top:20px;
+padding:15px 40px;
+border:none;
+border-radius:30px;
+background:linear-gradient(45deg,#ff6ec4,#7873f5);
+color:white;
+font-size:18px;
+cursor:pointer;
+transition:0.3s;
+}
+
+button:hover{
+transform:scale(1.1);
+box-shadow:0 0 20px #ff6ec4;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div id="startScreen">
+
+<h1>✨ Thanh Xuân C3 ✨</h1>
+
+<p>Những năm tháng đẹp nhất của tuổi học trò</p>
+
+<a href="bucthu.html">
+<button>Vào kỷ niệm 💌</button>
+</a>
+
+</div>
+
+<script>
+
+/* tạo sao */
+
+for(let i=0;i<120;i++){
+
+let star=document.createElement("div")
+star.className="star"
+
+star.style.left=Math.random()*100+"%"
+star.style.top=Math.random()*100+"%"
+
+document.body.appendChild(star)
+
+}
+
+/* tim bay */
+
+setInterval(()=>{
+
+let heart=document.createElement("div")
+heart.className="heart"
+heart.innerHTML="💖"
+
+heart.style.left=Math.random()*100+"%"
+
+document.body.appendChild(heart)
+
+setTimeout(()=>{
+heart.remove()
+},10000)
+
+},800)
+
+</script>
+
+</body>
+</html>
